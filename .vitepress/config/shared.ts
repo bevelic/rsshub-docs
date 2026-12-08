@@ -40,6 +40,7 @@ export const shared = defineConfig({
   title: 'RSSHub',
   description: 'Everything is RSSible 🧡',
   srcDir: 'src',
+  base: process.env.DOCS_BASE || '/',
   vite: {
     plugins: [
       VueI18nPlugin({
@@ -90,7 +91,9 @@ export const shared = defineConfig({
     ['meta', { property: 'twitter:image', content: 'https://docs.rsshub.app/logo.png' }],
     ['meta', { property: 'twitter:card', content: 'summary_large_image' }],
     ['link', { rel: 'dns-prefetch', href: 'https://icons.folo.is' }],
+    ['link', { rel: 'dns-prefetch', href: 'https://avatars.githubusercontent.com' }],
     ['link', { rel: 'preconnect', href: 'https://icons.folo.is' }],
+    ['link', { rel: 'preconnect', href: 'https://avatars.githubusercontent.com' }],
     ['link', { rel: 'shortcut icon', href: '/favicon.ico' }],
     [
       'script',

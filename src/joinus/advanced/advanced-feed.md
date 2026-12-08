@@ -20,40 +20,51 @@ The following table lists the fields you can use to customize your RSS feed at c
 | **`link`**        | *(Recommended)* The URL of the website associated with the feed, which should link to a human-readable website | `https://rsshub.app`  | A, J, R |
 | **`description`** | *(Optional)* The summary of the feed, which should be plain text only   | If not specified, defaults to **`title`** | J, R |
 | **`language`**    | *(Optional)* The primary language of the feed, which should be a value from [RSS Language Codes](https://www.rssboard.org/rss-language-codes) or ISO 639 language codes | `zh-cn`               | J, R |
-| **`image`**       | *(Recommended)* The URL of the image that represents the channel, which should be relatively large and square | `undefinded` | J, R |
-| **`icon`**        | *(Optional)* The icon of an Atom feed                                   | `undefinded` | J |
-| **`logo`**        | *(Optional)* The logo of an RSS feed                                    | `undefinded` | J |
-| **`subtitle`**    | *(Optional)* The subtitle of an Atom feed                               | `undefinded` | A |
+| **`image`**       | *(Recommended)* The URL of the image that represents the channel, which should be relatively large and square | `undefined` | J, R |
+| **`icon`**        | *(Optional)* The icon of an Atom feed                                   | `undefined` | J |
+| **`logo`**        | *(Optional)* The logo of an RSS feed                                    | `undefined` | J |
+| **`subtitle`**    | *(Optional)* The subtitle of an Atom feed                               | `undefined` | A |
 | **`author`**      | *(Optional)* The author of an Atom feed or the authors of a JSON feed   | `RSSHub`     | A, J |
-| **`itunes_author`** | *(Optional)* The author of a podcast feed                             | `undefinded` | R |
-| **`itunes_category`** | *(Optional)* The category of a podcast feed                         | `undefinded` | R |
-| **`itunes_explicit`** | *(Optional)* Use this to indicate that a feed contains [explicit](https://help.apple.com/itc/podcasts_connect/#/itcfafb6d665) content. | `undefinded` | R |
-| **`allowEmpty`** | *(Optional)* Whether to allow empty feeds. If set to `true`, the feed will be generated even if there are no items | `undefinded` | A, J, R |
+| **`itunes_author`** | *(Optional)* The author of a podcast feed                             | `undefined` | R |
+| **`itunes_category`** | *(Optional)* The category of a podcast feed                         | `undefined` | R |
+| **`itunes_explicit`** | *(Optional)* Use this to indicate that a feed contains [explicit](https://help.apple.com/itc/podcasts_connect/#/itcfafb6d665) content. | `undefined` | R |
+| **`allowEmpty`** | *(Optional)* Whether to allow empty feeds. If set to `true`, the feed will be generated even if there are no items | `undefined` | A, J, R |
 
 Each item in an RSS feed is represented by an object with a set of fields that describe it. The table below lists the available fields:
 
 | Field       | Description                                                                   | Default        | Compatibility |
 | :---------- | :----------                                                                   | :------------- | :------------ |
-| **`title`**       | *(Required)* The title of the item, which should be plain text only              | `undefinded`   | A, J, R |
-| **`link`**        | *(Recommended)* The URL of the item, which should link to a human-readable website | `undefinded` | A, J, R |
-| **`content.html`** | *(Recommended)* The HTML content of the item. For an Atom feed, it's the `atom:content` element with the `type="html"` attribute. For a JSON feed, it's the `content_html` field. For an RSS feed, the equivalent field is `description` | `undefinded` | A, J, R |
+| **`title`**       | *(Required)* The title of the item, which should be plain text only              | `undefined`   | A, J, R |
+| **`link`**        | *(Recommended)* The URL of the item, which should link to a human-readable website | `undefined` | A, J, R |
+| **`content.html`** | *(Recommended)* The HTML content of the item. For an Atom feed, it's the `atom:content` element with the `type="html"` attribute. For a JSON feed, it's the `content_html` field. For an RSS feed, the equivalent field is `description` | `undefined` | A, J, R |
 | **`content.text`** | *(Optional)* The text content of the item. For an Atom feed, it's the `atom:content` element with the `type="text"` attribute. For a JSON feed, it's the `content_text` field. Can be used instead of `content.html`, or in addition to it for JSON feed | `undefined` | A, J |
 | **`summary`** | *(Optional)* A plain text summary, abstract, or excerpt of the item | `undefined` | A, J |
-| **`author`**      | *(Optional)* The author of the item                                      | `undefinded`   | A, J, R |
-| **`category`**    | *(Optional)* The category of the item. You can use a plain string or an array of strings | `undefinded` | A, J, R |
+| **`author`**      | *(Optional)* The author of the item                                      | `undefined`   | A, J, R |
+| **`category`**    | *(Optional)* The category of the item. You can use a plain string or an array of strings | `undefined` | A, J, R |
 | **`guid`**        | *(Optional)* The unique identifier of the item                           | **`link || title`** | A, J, R |
-| **`pubDate`**     | *(Recommended)* The publication date of the item, which should be a [Date object](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Date) following [the standard](/joinus/advanced/pub-date) | `undefinded` | A, J, R |
-| **`updated`**     | *(Optional)* The date of the last modification of the item, which should be a [Date object](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Date) | `undefinded` | A, J |
-| **`itunes_item_image`** | *(Optional)* The URL of an image associated with the item                           | `undefinded` | R |
-| **`itunes_duration`** | *(Optional)* The length of an audio or video item in seconds (or in the format H:mm:ss), which should be a number or string | `undefinded` | J, R |
-| **`enclosure_url`** | *(Optional)* The URL of an enclosure associated with the item                                  | `undefinded` | J, R |
-| **`enclosure_length`** | *(Optional)* The size of the enclosure file in **byte**, which should be a number                                | `undefinded` | J, R |
-| **`enclosure_type`** | *(Optional)* The MIME type of the enclosure file, which should be a string                           | `undefinded` | J, R |
-| **`upvotes`** | *(Optional)*  The number of upvotes the item has received, which should be a number                               | `undefinded` | A |
-| **`downvotes`** | *(Optional)* The number of downvotes the item has received, which should be a number                          | `undefinded` | A |
-| **`comments`** | *(Optional)*  The number of comments for the item, which should be a number                             | `undefinded` | A |
-| **`media.*`** | *(Optional)* The media associated with the item. See [Media RSS](https://www.rssboard.org/media-rss) for more details | `undefinded` | R |
-| **`doi`** | *(Optional)* The Digital Object Identifier of the item, which should be a string in the format `10.xxxx/xxxxx.xxxx` | `undefinded` | R |
+| **`pubDate`**     | *(Recommended)* The publication date of the item, which should be a [Temporal.Instant](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Temporal/Instant) following [the standard](/joinus/advanced/pub-date) | `undefined` | A, J, R |
+| **`updated`**     | *(Optional)* The date of the last modification of the item, which should be a [Temporal.Instant](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Temporal/Instant) | `undefined` | A, J |
+| **`itunes_item_image`** | *(Optional)* The URL of an image associated with the item                           | `undefined` | R |
+| **`itunes_duration`** | *(Optional)* The length of an audio or video item, which should be a number. A string in the format `mm:ss` or `H:mm:ss` will be converted to seconds. | `undefined` | J, R |
+| **`enclosure_url`** | *(Optional)* The URL of an enclosure associated with the item                                  | `undefined` | A, J, R |
+| **`enclosure_length`** | *(Optional)* The size of the enclosure file in **byte**, which should be a number                                | `undefined` | A, J, R |
+| **`enclosure_type`** | *(Optional)* The MIME type of the enclosure file, which should be a string                           | `undefined` | A, J, R |
+| **`attachments`** | *(Optional)* An array of attachments with direct `url`, `mime_type`, and optional `title`, `size_in_bytes` and `duration_in_seconds`. Atom and JSON Feed expose all attachments; RSS uses the first as a fallback when no explicit enclosure is set. | `undefined` | A, J, R |
+| **`upvotes`** | *(Optional)*  The number of upvotes the item has received, which should be a number                               | `undefined` | A |
+| **`downvotes`** | *(Optional)* The number of downvotes the item has received, which should be a number                          | `undefined` | A |
+| **`comments`** | *(Optional)*  The number of comments for the item, which should be a number                             | `undefined` | A |
+| **`media.*`** | *(Optional)* The media associated with the item. See [Media RSS](https://www.rssboard.org/media-rss) for more details | `undefined` | R |
+| **`doi`** | *(Optional)* The Digital Object Identifier of the item, which should be a string in the format `10.xxxx/xxxxx.xxxx` | `undefined` | R |
+
+<span id="item-authors"></span>
+
+## Item Authors {#item-authors}
+
+Set `item.author` to the author's name in the data returned by a route. RSSHub renders this field as `<dc:creator>` in RSS 2.0, using the `http://purl.org/dc/elements/1.1/` namespace. The route field remains `author`; do not add a `dc:creator` property to your item.
+
+The RSS 2.0 [`author` element](https://www.rssboard.org/rss-specification#ltauthorgtSubelementOfLtitemgt) requires an email address, while Dublin Core [`creator`](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/elements11/creator/) supports an author's name. RSSHub uses `<dc:creator>` for every nonempty `item.author`, including values containing an email address. An item without an author has neither element.
+
+Atom author names, JSON Feed authors and podcast `<itunes:author>` fields retain their existing format. Consumers that previously read RSSHub's `<author>` element should read `<dc:creator>` instead.
 
 :::warning Formatting Considerations
 
@@ -147,7 +158,7 @@ return {
     item: [
         {
             itunes_item_image: '', // This field specifies the item's cover image
-            itunes_duration: '', // This field is optional and specifies the length of the audio in seconds or the format H:mm:ss
+            itunes_duration: '', // This field is optional and specifies the length of the audio in seconds or in the format mm:ss or H:mm:ss
             enclosure_url: '', // This should be the item's direct audio link
             enclosure_length: '', // This field is optional and specifies the size of the file in **bytes**
             enclosure_type: '', // This field specifies the MIME type of the audio file (common types are 'audio/mpeg' for .mp3, 'audio/x-m4a' for .m4a, and 'video/mp4' for .mp4)

@@ -4,12 +4,35 @@ on:
     branches: ['main']
   pull_request:
     branches: ['main']
+  pull_request_target:
+    types: [opened]
 
 permissions:
   contents: read
 
 jobs:
+  agentscan:
+    if: github.event_name == 'pull_request_target'
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
+    steps:
+      - name: AgentScan
+        uses: MatteoGabriele/agentscan-action@v2.8.0
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          trusted-author-associations: 'collaborator,member,owner'
+          label-community-flagged: spam
+          label-mixed: spam
+          label-automation: spam
+          auto-close: true
+          auto-close-classifications: automation,mixed
+
   build:
+    if: github.event_name != 'pull_request_target'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -26,6 +49,31 @@ jobs:
         run: pnpm i
       - name: Build docs
         run: pnpm run docs:build
+        env:
+          DOCS_BASE: ${{ github.event_name == 'push' && '/rsshub-docs/' || '' }}
+      - name: Upload Pages artifact
+        if: github.event_name == 'push'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: .vitepress/dist
+
+  deploy:
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    # Queue Pages deployments so back-to-back pushes don't collide
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
 
   automerge:
     if: github.triggering_actor == 'dependabot[bot]' && github.event_name == 'pull_request'
